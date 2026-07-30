@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Overlay Musik — OBS Browser Source</title>
+<link rel="stylesheet" href="/css/overlay-music.css" />
+</head>
+<body>
+
+<!-- Music mini-player (Spotify-style). Visual only: no audio plays here.
+     Audio actually plays from the dashboard tab, where the volume can be
+     controlled with a slider. This widget just mirrors the "now playing" state. -->
+<div class="music-widget" id="musicWidget">
+  <img class="mw-art" id="mwArt" src="" alt="" />
+  <div class="mw-info">
+    <div class="mw-title" id="mwTitle">-</div>
+    <div class="mw-artist" id="mwArtist">-</div>
+    <div class="mw-req" id="mwReq">&nbsp;</div>
+  </div>
+  <div class="mw-bars" id="mwBars">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/overlay-music.js"></script>
+</body>
+</html>

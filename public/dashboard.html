@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Control Panel — TikTok Live Overlay</title>
+<link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Live Panel</span>
+    </div>
+    <div class="status-pill" id="statusPill" data-state="disconnected">
+      <span class="status-text" id="statusText">Disconnected</span>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <!-- Connection card -->
+    <section class="card connection-card">
+      <h2 class="card-title">Koneksi TikTok Live</h2>
+      <p class="card-sub">Masukkan username TikTok yang sedang LIVE.</p>
+
+      <form id="connectForm" class="connect-form">
+        <div class="input-group">
+          <span class="input-prefix">@</span>
+          <input type="text" id="usernameInput" placeholder="username_tiktok" autocomplete="off" />
+        </div>
+        <div class="btn-row">
+          <button type="submit" id="connectBtn" class="btn btn-primary">Connect</button>
+          <button type="button" id="disconnectBtn" class="btn btn-ghost" disabled>Disconnect</button>
+        </div>
+      </form>
+
+      <div class="overlay-link">
+        <span>Overlay Musik (OBS Browser Source):</span>
+        <code id="overlayUrlMusic">/overlay/music</code>
+        <button class="btn-copy" data-copy-target="overlayUrlMusic">Copy</button>
+      </div>
+      <div class="overlay-link">
+        <span>Overlay Follow (OBS Browser Source):</span>
+        <code id="overlayUrlFollow">/overlay/follow</code>
+        <button class="btn-copy" data-copy-target="overlayUrlFollow">Copy</button>
+      </div>
+
+      <div class="tunnel-box" id="tunnelBox" data-state="connecting">
+        <div class="tunnel-head">
+          <span class="tunnel-title" id="tunnelTitle">Membuat link publik...</span>
+        </div>
+        <p class="tunnel-desc" id="tunnelDesc">Dipakai kalau TikTok Live Studio / OBS di perangkat lain menolak link "localhost".</p>
+
+        <div class="tunnel-links" id="tunnelLinks" hidden>
+          <div class="overlay-link">
+            <span>Link Publik - Overlay Musik:</span>
+            <code id="publicUrlMusic">-</code>
+            <button class="btn-copy" data-copy-target="publicUrlMusic">Copy</button>
+          </div>
+          <div class="overlay-link">
+            <span>Link Publik - Overlay Follow:</span>
+            <code id="publicUrlFollow">-</code>
+            <button class="btn-copy" data-copy-target="publicUrlFollow">Copy</button>
+          </div>
+        </div>
+
+        <p class="tunnel-warning">Jangan bagikan link dashboard (halaman ini) ke siapa pun. Hanya bagikan dua link overlay di atas - siapa pun yang punya link dashboard bisa ikut mengendalikan koneksi TikTok dan musikmu.</p>
+      </div>
+    </section>
+
+    <!-- Music queue card -->
+    <section class="card queue-card">
+      <div class="card-head-row">
+        <h2 class="card-title">Antrean Musik</h2>
+        <div class="queue-controls">
+          <button id="pauseBtn" class="btn btn-small">Pause</button>
+          <button id="skipBtn" class="btn btn-small">Skip</button>
+        </div>
+      </div>
+
+      <div class="volume-row">
+        <span class="volume-label">Volume (audio diputar dari tab ini)</span>
+        <div class="volume-control">
+          <input type="range" id="volumeSlider" min="0" max="100" value="70" />
+          <span class="volume-value" id="volumeValue">70%</span>
+        </div>
+      </div>
+
+      
+
+      <div class="now-playing" id="nowPlayingBox">
+        <div class="np-empty" id="npEmpty">Tidak ada lagu diputar</div>
+      </div>
+
+      <ul class="queue-list" id="queueList">
+        <!-- queue items injected here -->
+      </ul>
+      <div class="queue-empty" id="queueEmptyMsg">Antrean kosong. Ketik <code>!play judul - artis</code> di live chat.</div>
+    </section>
+
+    <!-- Activity log card -->
+    <section class="card log-card">
+      <h2 class="card-title">Aktivitas Real-time</h2>
+      <div class="log-list" id="logList"></div>
+    </section>
+
+  </main>
+
+  <footer class="devtools">
+    <details>
+      <summary>Alat Uji (opsional, tanpa live TikTok)</summary>
+      <div class="devtools-row">
+        <input type="text" id="simFollowInput" placeholder="username follower" />
+        <button class="btn btn-small" id="simFollowBtn">Simulasi Follow</button>
+      </div>
+      <div class="devtools-row">
+        <input type="text" id="simPlayInput" placeholder="judul lagu - artis" />
+        <button class="btn btn-small" id="simPlayBtn">Simulasi !play</button>
+      </div>
+    </details>
+  </footer>
+
+  <!-- Hidden YouTube audio player - audio for music requests plays from this page -->
+  <div id="ytPlayerHost" style="position:fixed; bottom:-200px; left:-200px; width:2px; height:2px; overflow:hidden;"></div>
+
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
